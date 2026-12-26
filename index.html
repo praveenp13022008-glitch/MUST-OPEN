@@ -1,0 +1,865 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Puratchi Weds Priya - Wedding Invitation</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: #481629;
+    color: #70402d;
+    overflow-x: hidden;
+}
+
+button {
+    cursor: pointer;
+    font-family: inherit;
+}
+
+/* LOVE STORY INTRO */
+
+#intro {
+    height: 100vh;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg,#321323,#8c4058);
+}
+
+.scene {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    opacity: 0;
+    padding: 20px;
+    animation: sceneShow 10s linear forwards;
+}
+
+.scene:nth-child(1) { animation-delay: 0s; }
+.scene:nth-child(2) { animation-delay: 2s; }
+.scene:nth-child(3) { animation-delay: 4s; }
+.scene:nth-child(4) { animation-delay: 6s; }
+.scene:nth-child(5) { animation-delay: 8s; }
+
+@keyframes sceneShow {
+    0% { opacity: 0; transform: scale(.85); }
+    8% { opacity: 1; transform: scale(1); }
+    18% { opacity: 1; transform: scale(1.04); }
+    20% { opacity: 0; transform: scale(1.1); }
+    100% { opacity: 0; }
+}
+
+.scene h1 {
+    color: #ffe3ad;
+    font-size: clamp(27px,6vw,48px);
+    margin: 20px;
+    text-shadow: 0 3px 15px #000;
+}
+
+.scene p {
+    color: white;
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.scene-emoji {
+    font-size: clamp(65px,15vw,110px);
+    margin: 15px;
+    animation: float 2s infinite ease-in-out;
+}
+
+@keyframes float {
+    50% { transform: translateY(-15px); }
+}
+
+.scene-bg {
+    position: absolute;
+    inset: 0;
+    opacity: .4;
+    z-index: -1;
+}
+
+.scene:nth-child(1) {
+    background: linear-gradient(135deg,#5d2847,#d18b75);
+}
+
+.scene:nth-child(2) {
+    background: linear-gradient(135deg,#743b56,#e4a77b);
+}
+
+.scene:nth-child(3) {
+    background: linear-gradient(135deg,#401c3b,#ad5570);
+}
+
+.scene:nth-child(4) {
+    background: linear-gradient(135deg,#5d243d,#d3a15d);
+}
+
+.scene:nth-child(5) {
+    background: linear-gradient(135deg,#401326,#9e5360);
+}
+
+.intro-names {
+    color: #ffe4ae;
+    font-size: 28px;
+    margin-top: 20px;
+    letter-spacing: 3px;
+}
+
+/* ENVELOPE PAGE */
+
+#envelopePage {
+    min-height: 100vh;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: linear-gradient(135deg,#401326,#8b344c,#401326);
+    animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.envelope {
+    width: 100%;
+    max-width: 550px;
+    padding: 55px 25px;
+    text-align: center;
+    background: linear-gradient(145deg,#fff1d3,#e8c58a);
+    border: 7px double #bd9144;
+    border-radius: 12px;
+    box-shadow: 0 0 40px #180810;
+    animation: floating 3s infinite ease-in-out;
+}
+
+@keyframes floating {
+    50% { transform: translateY(-10px); }
+}
+
+.envelope h1 {
+    color: #762d43;
+    font-size: 35px;
+    margin: 20px 0;
+}
+
+.envelope p {
+    line-height: 1.8;
+}
+
+.heart {
+    color: #9c3150;
+    font-size: 65px;
+}
+
+.open-btn {
+    background: #762d43;
+    color: white;
+    padding: 14px 30px;
+    border: 2px solid #d5a64e;
+    border-radius: 30px;
+    font-size: 16px;
+    margin-top: 25px;
+    transition: .3s;
+}
+
+.open-btn:hover {
+    background: #a34b60;
+    transform: scale(1.05);
+}
+
+/* MAIN INVITATION */
+
+#mainPage {
+    display: none;
+    min-height: 100vh;
+    background: linear-gradient(135deg,#4b172c,#8b344c);
+    padding: 25px 12px;
+    animation: cardOpen 1.2s ease;
+}
+
+@keyframes cardOpen {
+    from {
+        opacity: 0;
+        transform: scale(.7) rotateY(15deg);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) rotateY(0);
+    }
+}
+
+.card {
+    max-width: 850px;
+    margin: auto;
+    padding: 35px 22px;
+    background: #fffaf0;
+    border: 8px double #c49a46;
+    box-shadow: 0 0 35px #210d16;
+    text-align: center;
+    border-radius: 8px;
+}
+
+.decor {
+    font-size: 30px;
+    margin: 15px;
+}
+
+.small-heading {
+    color: #a47a32;
+    letter-spacing: 5px;
+    font-size: 19px;
+    margin: 20px 0;
+}
+
+.card h1 {
+    color: #762d43;
+    font-size: clamp(35px,7vw,55px);
+    margin: 15px 0;
+}
+
+.weds {
+    color: #bd9144;
+    font-size: 27px;
+    font-style: italic;
+}
+
+.description {
+    line-height: 1.9;
+    font-size: 17px;
+}
+
+.line {
+    width: 75%;
+    height: 2px;
+    margin: 25px auto;
+    background: linear-gradient(to right,transparent,#bd9144,transparent);
+}
+
+/* EVENT DETAILS */
+
+.details {
+    background: #f8edda;
+    border: 1px solid #d8b976;
+    padding: 28px 15px;
+    margin: 22px 0;
+    border-radius: 12px;
+}
+
+.details h2 {
+    color: #762d43;
+    font-size: 24px;
+    margin: 12px 0;
+}
+
+.details p {
+    line-height: 1.9;
+    font-size: 17px;
+}
+
+.venue {
+    color: #762d43;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+.action-btn {
+    display: inline-block;
+    padding: 12px 20px;
+    margin: 12px 5px;
+    background: #762d43;
+    color: white;
+    text-decoration: none;
+    border: 2px solid #c49a46;
+    border-radius: 25px;
+    transition: .3s;
+}
+
+.action-btn:hover {
+    background: #a34b60;
+}
+
+/* TIMELINE */
+
+.timeline {
+    text-align: left;
+    max-width: 500px;
+    margin: 25px auto;
+    border-left: 3px solid #bd9144;
+    padding-left: 25px;
+}
+
+.timeline-item {
+    margin-bottom: 25px;
+    position: relative;
+}
+
+.timeline-item::before {
+    content: "♥";
+    position: absolute;
+    left: -36px;
+    top: 0;
+    color: #a34b60;
+    font-size: 20px;
+}
+
+.timeline-item h3 {
+    color: #762d43;
+    margin-bottom: 7px;
+}
+
+.timeline-item p {
+    line-height: 1.7;
+}
+
+/* QUOTES */
+
+.quote-box {
+    background: #f8edda;
+    border-radius: 12px;
+    padding: 25px 15px;
+    margin: 25px 0;
+    animation: quoteFade 4s infinite;
+}
+
+@keyframes quoteFade {
+    0%,100% { opacity: .7; }
+    50% { opacity: 1; }
+}
+
+.quote-box p {
+    font-size: 19px;
+    font-style: italic;
+    color: #a47a32;
+    line-height: 1.8;
+}
+
+/* WISHES */
+
+.wishes {
+    background: #f8edda;
+    padding: 25px 15px;
+    border-radius: 12px;
+    margin: 25px 0;
+}
+
+.wishes h2 {
+    color: #762d43;
+    margin-bottom: 15px;
+}
+
+.wishes p {
+    line-height: 1.8;
+}
+
+.footer {
+    background: #762d43;
+    color: #ffe5a9;
+    padding: 30px 15px;
+    margin-top: 30px;
+    border-radius: 10px;
+}
+
+.footer h2 {
+    margin-bottom: 15px;
+}
+
+.footer p {
+    line-height: 1.9;
+}
+
+/* FALLING FLOWERS */
+
+.petal {
+    position: fixed;
+    top: -30px;
+    z-index: 10;
+    pointer-events: none;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(600deg);
+        opacity: 0;
+    }
+}
+
+/* RESPONSIVE */
+
+@media(max-width:500px) {
+    .card {
+        padding: 25px 12px;
+    }
+
+    .description {
+        font-size: 15px;
+    }
+
+    .envelope h1 {
+        font-size: 28px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+
+<!-- 10 SECOND LOVE STORY -->
+
+<section id="intro">
+
+    <div class="scene">
+
+        <div class="scene-emoji">👦🏻 💫 👧🏻</div>
+
+        <h1>A Beautiful Beginning</h1>
+
+        <p>
+            Every beautiful story<br>
+            begins with a simple meeting.
+        </p>
+
+    </div>
+
+
+    <div class="scene">
+
+        <div class="scene-emoji">👦🏻 ❤️ 👧🏻</div>
+
+        <h1>Love Begins</h1>
+
+        <p>
+            Two hearts meet,<br>
+            and a beautiful bond begins.
+        </p>
+
+    </div>
+
+
+    <div class="scene">
+
+        <div class="scene-emoji">💐 💍</div>
+
+        <h1>A Promise Forever</h1>
+
+        <p>
+            A promise to stay together<br>
+            through every moment of life.
+        </p>
+
+    </div>
+
+
+    <div class="scene">
+
+        <div class="scene-emoji">🤵🏻 ❤️ 👰🏻</div>
+
+        <h1>And Then Comes Forever</h1>
+
+        <p>
+            Two beautiful lives,<br>
+            one wonderful journey.
+        </p>
+
+    </div>
+
+
+    <div class="scene">
+
+        <div class="scene-emoji">💌 ✨ 💍</div>
+
+        <h1>A New Chapter Begins</h1>
+
+        <p>
+            You are invited to celebrate<br>
+            our special day!
+        </p>
+
+        <div class="intro-names">
+            PURATCHI & PRIYA
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ENVELOPE -->
+
+<section id="envelopePage">
+
+    <div class="envelope">
+
+        <div class="decor">🌸 ✨ 🌸</div>
+
+        <div class="heart">♥</div>
+
+        <h1>Wedding Invitation</h1>
+
+        <p>
+            A beautiful journey begins<br>
+            with two hearts becoming one.
+        </p>
+
+        <div class="line"></div>
+
+        <p>
+            With love and happiness,<br>
+            we invite you to celebrate<br>
+            a special occasion.
+        </p>
+
+        <button class="open-btn" onclick="openInvitation()">
+            OPEN INVITATION ♥
+        </button>
+
+        <div class="decor">🌸 💕 🌸</div>
+
+    </div>
+
+</section>
+
+
+<!-- MAIN WEDDING CARD -->
+
+<main id="mainPage">
+
+<div class="card">
+
+    <div class="decor">🌸 ✨ 🌿 ✨ 🌸</div>
+
+    <p class="small-heading">YOU ARE CORDIALLY INVITED</p>
+
+    <p class="description">
+        Together with our families,<br>
+        we joyfully invite you to celebrate<br>
+        the beginning of our new journey.
+    </p>
+
+    <div class="line"></div>
+
+    <p style="color:#a47a32;letter-spacing:4px;">
+        THE WEDDING OF
+    </p>
+
+    <h1>PURATCHI</h1>
+
+    <div class="weds">♥ WEDS ♥</div>
+
+    <h1>PRIYA</h1>
+
+    <div class="decor">💐</div>
+
+    <p class="description">
+        Two souls, one beautiful journey,<br>
+        and a lifetime of togetherness.
+    </p>
+
+    <div class="line"></div>
+
+
+    <!-- WEDDING -->
+
+    <div class="details">
+
+        <div class="decor">💍</div>
+
+        <h2>WEDDING CEREMONY</h2>
+
+        <p>Saturday</p>
+
+        <h2>24 January 2026</h2>
+
+        <div class="line"></div>
+
+        <p class="venue">📍 WEDDING VENUE</p>
+
+        <p><b>Ariyalur</b></p>
+
+        <p style="margin-top:15px;">
+            A new chapter of love and togetherness begins.
+        </p>
+
+        <a class="action-btn"
+        href="https://www.google.com/maps/search/?api=1&query=Ariyalur+Tamil+Nadu"
+        target="_blank">
+        Get Directions 📍
+        </a>
+
+    </div>
+
+
+    <!-- RECEPTION -->
+
+    <div class="details">
+
+        <div class="decor">🎉</div>
+
+        <h2>WEDDING RECEPTION</h2>
+
+        <p>Monday</p>
+
+        <h2>26 January 2026</h2>
+
+        <div class="line"></div>
+
+        <p class="venue">📍 RECEPTION VENUE</p>
+
+        <p><b>CSI John Church</b></p>
+
+        <p>Pazhavanthangal</p>
+
+        <p style="margin-top:15px;">
+            Join us for a celebration filled with
+            happiness, laughter and beautiful memories.
+        </p>
+
+        <a class="action-btn"
+        href="https://maps.app.goo.gl/oEUADzTMAoaLrxuV6"
+        target="_blank">
+        Get Directions 📍
+        </a>
+
+    </div>
+
+
+    <!-- EVENT TIMELINE -->
+
+    <div class="line"></div>
+
+    <h2 style="color:#762d43;margin:20px;">
+        OUR SPECIAL MOMENTS
+    </h2>
+
+    <div class="timeline">
+
+        <div class="timeline-item">
+
+            <h3>🌸 A Beautiful Meeting</h3>
+
+            <p>
+                Two different paths meet
+                and a beautiful story begins.
+            </p>
+
+        </div>
+
+        <div class="timeline-item">
+
+            <h3>❤️ A Journey of Love</h3>
+
+            <p>
+                Sharing smiles, happiness
+                and countless memories.
+            </p>
+
+        </div>
+
+        <div class="timeline-item">
+
+            <h3>💍 A Promise Forever</h3>
+
+            <p>
+                Choosing each other for
+                a lifetime of togetherness.
+            </p>
+
+        </div>
+
+        <div class="timeline-item">
+
+            <h3>🎉 A Beautiful Beginning</h3>
+
+            <p>
+                Celebrating a new chapter
+                with family and friends.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- LOVE QUOTES -->
+
+    <div class="quote-box">
+
+        <div class="decor">💕</div>
+
+        <p>
+            "Two hearts, one beautiful journey,
+            and countless memories waiting to be made."
+        </p>
+
+    </div>
+
+    <div class="quote-box">
+
+        <div class="decor">🌹</div>
+
+        <p>
+            "Love is the beginning of a beautiful
+            forever and the reason behind every smile."
+        </p>
+
+    </div>
+
+    <div class="quote-box">
+
+        <div class="decor">✨</div>
+
+        <p>
+            "Together is a wonderful place to be."
+        </p>
+
+    </div>
+
+
+    <!-- SEND WISHES -->
+
+    <div class="wishes">
+
+        <div class="decor">💌</div>
+
+        <h2>SEND YOUR WISHES</h2>
+
+        <p>
+            Your love and blessings mean so much to us.
+            Share your wishes and be a part of our happiness!
+        </p>
+
+        <a class="action-btn"
+        href="https://wa.me/?text=Congratulations%20Puratchi%20and%20Priya!%20Wishing%20you%20a%20beautiful%20life%20together!"
+        target="_blank">
+        Send Wishes on WhatsApp ♥
+        </a>
+
+    </div>
+
+
+    <!-- FINAL MESSAGE -->
+
+    <div class="footer">
+
+        <div class="decor">🌸 💕 🌸</div>
+
+        <h2>THANK YOU!</h2>
+
+        <p>
+            Your presence is our greatest gift.
+        </p>
+
+        <p style="margin-top:15px;">
+            We look forward to celebrating
+            this beautiful occasion with you.
+        </p>
+
+        <div class="line"></div>
+
+        <h2>WITH LOVE</h2>
+
+        <h2>PURATCHI & PRIYA</h2>
+
+        <div class="decor">✨ 🌿 ✨</div>
+
+        <p style="font-size:13px;">
+            A NEW CHAPTER. A BEAUTIFUL FOREVER.
+        </p>
+
+    </div>
+
+</div>
+
+</main>
+
+
+<script>
+
+/* AUTOMATIC 10 SECOND INTRO */
+
+window.addEventListener("load",function(){
+
+    setTimeout(function(){
+
+        document.getElementById("intro").style.display = "none";
+
+        document.getElementById("envelopePage").style.display = "flex";
+
+    },10000);
+
+});
+
+
+/* OPEN WEDDING INVITATION */
+
+function openInvitation(){
+
+    document.getElementById("envelopePage").style.display = "none";
+
+    document.getElementById("mainPage").style.display = "block";
+
+    window.scrollTo(0,0);
+
+    createPetals();
+
+}
+
+
+/* FLOWER PETALS */
+
+function createPetals(){
+
+    setInterval(function(){
+
+        const petal = document.createElement("div");
+
+        petal.className = "petal";
+
+        petal.innerHTML = ["🌸","🌺","🌼","🍃"][
+            Math.floor(Math.random()*4)
+        ];
+
+        petal.style.left = Math.random()*100+"vw";
+
+        petal.style.animationDuration =
+            (5+Math.random()*5)+"s";
+
+        petal.style.fontSize =
+            (12+Math.random()*15)+"px";
+
+        document.body.appendChild(petal);
+
+        setTimeout(function(){
+
+            petal.remove();
+
+        },10000);
+
+    },500);
+
+}
+
+</script>
+
+</body>
+</html>
